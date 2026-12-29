@@ -11,7 +11,7 @@ generation should be a governed, audited MCP capability with the API key held
 by the gateway instead of handed to clients.
 
 ## What it does
-- Registers one backend entity, `dev.mcpg.backend.stability.image`, whose
+- Registers one backend entity, `dev.mcpg.backend.llm.stability`, whose
   `BackendPlugin::kind()` is `stability.image`; bindings select it with
   `backend.kind: stability_image`.
 - POSTs `multipart/form-data` (not JSON) to

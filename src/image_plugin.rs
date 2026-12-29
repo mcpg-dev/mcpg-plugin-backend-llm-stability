@@ -35,8 +35,11 @@ impl StabilityImagePlugin {
     pub fn new() -> Self {
         Self {
             manifest: firstparty_manifest! {
-                id: "dev.mcpg.backend.stability.image",
-                name: "Stability AI Image Generation",
+                // The only entity, so it has the id and the name of the
+                // plugin: the host compares them with `plugin.yaml` when it
+                // loads the package.
+                id: "dev.mcpg.backend.llm.stability",
+                name: "Stability AI Image Generation Backend",
                 class: Backend,
             },
             engines: Arc::new(RwLock::new(BTreeMap::new())),
@@ -172,7 +175,7 @@ mod tests {
     fn stability_image_plugin_kind_and_manifest() {
         let p = StabilityImagePlugin::new();
         assert_eq!(p.kind(), "stability.image");
-        assert_eq!(p.manifest().id, "dev.mcpg.backend.stability.image");
+        assert_eq!(p.manifest().id, "dev.mcpg.backend.llm.stability");
     }
 
     #[tokio::test]
